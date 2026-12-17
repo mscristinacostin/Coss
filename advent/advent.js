@@ -361,7 +361,7 @@
     t.type = 'button'; t.dataset.day = n;
     t.className = 'tile th' + (i % 6) + (n === 13 ? ' big' : n === 24 ? ' wide' : '');
     t.style.setProperty('--img', 'url(img/doors/d' + n + '.jpg)');
-    t.innerHTML = '<span class="tilt"><span class="room"><span class="who"><img src="img/team/' + p.p + '.jpg" alt="" loading="lazy"><strong>' + p.n + '</strong></span></span>' +
+    t.innerHTML = '<span class="tilt"><span class="room"><span class="who"><img data-src="img/team/' + p.p + '.jpg" alt=""><strong>' + p.n + '</strong></span></span>' +
       '<span class="front"><span class="medal"><span class="num">' + n + '</span></span><span class="knob"></span></span></span>';
     bento.appendChild(t); tiles.push(t);
     var c = document.createElement('button');
@@ -387,7 +387,7 @@
     var u = unlocked(), t = today(), count = 0;
     tiles.forEach(function (tile, i) {
       var n = i + 1, lock = n > u, op = !!opened[n] && !lock;
-      if (op) count++;
+      if (op) { count++; var wi = tile.querySelector('.who img'); if (!wi.getAttribute('src')) wi.src = wi.dataset.src; }
       tile.classList.toggle('locked', lock); tile.classList.toggle('open', op); tile.classList.toggle('today', n === t && !op);
       tile.setAttribute('aria-label', lock ? 'Door ' + n + ', locked until December ' + n : op ? 'Door ' + n + ', ' + TEAM[i].n + '. Read message' : 'Door ' + n + ', open it');
       updateCard(i, op);
