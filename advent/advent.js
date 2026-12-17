@@ -65,7 +65,7 @@
     // left wall with window (local x = 0 is at the front)
     var left = plane(world, { w: 640, h: 420, x: -380, ry: 90, cls: 'wall side sh' });
     var win = el(left, 'window', 'left:270px;top:80px;width:200px;height:240px');
-    el(win, 'moon');
+    el(win, 'moon'); el(win, 'sleigh');
     for (i = 0; i < 16; i++) el(win, 'wflake', 'left:' + rnd(0, 190) + 'px;animation-duration:' + rnd(4, 9) + 's;animation-delay:-' + rnd(0, 8) + 's');
     el(left, 'sill', 'left:255px;top:320px;width:230px;height:12px');
     el(left, 'curtain', 'left:236px;height:260px');
@@ -127,12 +127,13 @@
       }
       for (j = 0; j < 4; j++) {
         uu = .2 + j * .18; ang = j * 1.6 + ti * 2; rr = T.r * (1 - uu) * .95;
-        var o = bb(tree, 'orn', TREE.x + Math.cos(ang) * rr, T.y + uu * T.h, TREE.z + Math.sin(ang) * rr, '--c:' + ['#c0392b', '#f5a623', '#2f7fd6', '#e8e8e8'][(j + ti) % 4]);
+        var o = bb(tree, '', TREE.x + Math.cos(ang) * rr, T.y + uu * T.h, TREE.z + Math.sin(ang) * rr);
+        el(o, 'orn', '--c:' + ['#c0392b', '#f5a623', '#2f7fd6', '#e8e8e8'][(j + ti) % 4]);
         o.dataset.orn = 1; o.setAttribute('role', 'button'); o.setAttribute('aria-label', 'Tree ornament'); o.dataset.tip = 'Click me';
       }
     });
-    var star = bb(tree, 'star', TREE.x, 296, TREE.z);
-    star.dataset.say = 'Merry Christmas from the whole Utilities One team!'; star.dataset.tip = 'The star';
+    bb(tree, 'halo', TREE.x, 296, TREE.z);
+    [0, 90].forEach(function (a) { plane(tree, { w: 48, h: 48, x: TREE.x, y: 272, z: TREE.z, ry: a, cls: 'star3', tip: 'The star', say: 'Merry Christmas from the whole Utilities One team!' }); });
 
     // presents
     [[-110, -70, 38, '#c0392b', '#f5c24b'], [-70, -100, 30, '#1f6b4a', '#f4f7fb'], [-255, -75, 34, '#2f7fd6', '#f5a623'], [-150, -30, 26, '#f5a623', '#c0392b'], [-232, -15, 24, '#f4f7fb', '#c0392b']].forEach(function (p) {
@@ -141,6 +142,66 @@
     });
   }
   buildScene();
+
+  function buildExtras() {
+    var SM = 'radial-gradient(circle at 35% 30%,#fff,#dfe9f5 55%,#9db6d2)';
+    var hoho = 'Ho ho ho! The snowman says thank you.';
+    function part(x, y, z, css, say, tip, cls) { // flat billboard piece, centred on its point
+      var b = bb(world, '', x, y, z);
+      if (say) { b.dataset.say = say; b.dataset.tip = tip; b.dataset.snow = 1; }
+      return el(b, 'sm-in ' + (cls || ''), 'position:absolute;' + css);
+    }
+    var S = { x: 215, z: 150 };
+    part(S.x, 28, S.z, 'left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;background:' + SM, hoho, 'Snowman');
+    part(S.x, 72, S.z, 'left:-21px;top:-21px;width:42px;height:42px;border-radius:50%;background:' + SM, hoho, 'Snowman');
+    part(S.x, 106, S.z, 'left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;background:' + SM, hoho, 'Snowman');
+    part(S.x, 82, S.z, 'left:-22px;top:-4px;width:44px;height:9px;border-radius:5px;background:#c0392b', hoho, 'Snowman');
+    part(S.x, 124, S.z, 'left:-19px;top:-3px;width:38px;height:6px;background:#1b2430;border-radius:2px');
+    part(S.x, 136, S.z, 'left:-11px;top:-12px;width:22px;height:24px;background:#1b2430;border-radius:3px');
+    part(S.x - 6, 110, S.z, 'left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#111');
+    part(S.x + 6, 110, S.z, 'left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#111');
+    part(S.x + 12, 105, S.z, 'left:-1px;top:-2px;width:14px;height:5px;background:#f5a623;border-radius:0 5px 5px 0');
+    [60, 72].forEach(function (y) { part(S.x, y, S.z, 'left:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#222'); });
+    part(S.x - 17, 76, S.z, 'left:-30px;top:-1.5px;width:32px;height:3px;background:#5a3d22;transform-origin:100% 50%;transform:rotate(25deg)');
+    part(S.x + 17, 76, S.z, 'left:0;top:-1.5px;width:32px;height:3px;background:#5a3d22;transform-origin:0 50%;transform:rotate(-25deg)', null, null, 'arm');
+
+    // candy canes
+    [[-118, -196], [-98, -188], [-285, -150]].forEach(function (p) {
+      var c = bb(world, '', p[0], 0, p[1]);
+      c.dataset.say = 'Sweet! A candy cane for every crew.'; c.dataset.tip = 'Candy cane';
+      el(c, 'sm-in', 'position:absolute;left:-3.5px;top:-46px;width:7px;height:46px;background:repeating-linear-gradient(45deg,#c0392b 0 5px,#fff 5px 10px)');
+      el(c, 'sm-in', 'position:absolute;left:-3.5px;top:-56px;width:20px;height:14px;border:7px solid #c0392b;border-bottom:0;border-radius:12px 12px 0 0');
+    });
+
+    // wreath on the back wall
+    var back = world.querySelector('.wall');
+    var wr = el(back, 'wreath hot', 'left:482px;top:118px;width:92px;height:92px');
+    wr.dataset.say = 'A wreath for the door: you made this place feel like home.'; wr.dataset.tip = 'Wreath';
+    for (var i = 0; i < 9; i++) el(wr, '', 'position:absolute;width:9px;height:9px;border-radius:50%;background:' + COLORS[i % 5] + ';left:' + (41 + 36 * Math.cos(i * .7)) + 'px;top:' + (41 + 36 * Math.sin(i * .7)) + 'px');
+    el(wr, '', 'position:absolute;left:30px;top:68px;width:32px;height:18px;background:#c0392b;clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,50% 60%,0 100%)');
+
+    // hanging snowflakes, slowly spinning in 3D
+    [[60, 322, -120], [236, 300, -110], [-20, 345, -215]].forEach(function (p, k) {
+      plane(world, { w: 2, h: 420 - p[1] - 40, x: p[0], y: p[1] + 40, z: p[2], css: 'background:rgba(255,255,255,.55)' });
+      var s = plane(world, { w: 40, h: 40, x: p[0], y: p[1], z: p[2], tip: 'Snowflake', say: 'No two snowflakes are alike, and neither is any member of this team.' });
+      var sp = el(s, 'spin3d', 'animation-duration:' + (7 + k * 2.5) + 's');
+      [0, 90].forEach(function (a) { el(sp, 'flake3', 'transform:rotateY(' + a + 'deg)'); });
+    });
+
+    // gingerbread house
+    var G = { x: 120, z: -95 };
+    box(world, { w: 62, h: 40, d: 50, x: G.x, z: G.z, c: '#b8733a', cls: 'hot',
+      front: 'background:radial-gradient(circle at 25% 40%,#ffe9a8 0 6px,transparent 7px),linear-gradient(90deg,transparent 56%,#6b3a1a 56% 82%,transparent 82%) 0 100%/100% 26px no-repeat,#b8733a',
+      tip: 'Gingerbread house', say: 'Baked with love, just like the work you do.' });
+    [0, 90].forEach(function (a) { plane(world, { w: 76, h: 36, x: G.x, y: 40, z: G.z, ry: a, cls: 'roofp hot', tip: 'Gingerbread house', say: 'Baked with love, just like the work you do.' }); });
+    [[-20, 14], [20, 20]].forEach(function (g, k) { part(G.x + g[0], 5, G.z + 26, 'left:-4px;top:-4px;width:8px;height:8px;border-radius:50% 50% 2px 2px;background:' + COLORS[k]); });
+
+    // santa hat on the server rack
+    box(world, { w: 50, h: 10, d: 50, x: -335, y: 140, z: -275, c: '#f4f7fb' });
+    [0, 90].forEach(function (a) { plane(world, { w: 46, h: 46, x: -335, y: 150, z: -275, ry: a, cls: 'hatp hot', tip: 'Data Centers', say: 'Data Centers: critical services for the digital infrastructure of tomorrow.' }); });
+    part(-335, 198, -275, 'left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#fff');
+  }
+  buildExtras();
 
   /* ---- camera: drag, inertia, zoom, keys ---- */
   var view = { rx: 22, ry: -28, z: 1, vy: 0, touched: false };
@@ -225,7 +286,7 @@
     var o = e.target.closest('[data-orn]');
     var h = e.target.closest('[data-say],[data-act],.present');
     if (o) {
-      o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop');
+      var oi = o.firstChild; oi.classList.remove('pop'); void oi.offsetWidth; oi.classList.add('pop');
       var b = o.getBoundingClientRect();
       burst(b.left + b.width / 2, b.top + b.height / 2, 14, ['#ffd45a', '#fff', '#ff6b6b']);
       say(D.thanks[Math.floor(Math.random() * D.thanks.length)]);
@@ -234,7 +295,8 @@
       if (a === 'power') setPower(!stage.classList.contains('on'));
       else if (a === 'team') { say('Meet the team: every door has one of these faces.'); $('team').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
       else if (a === 'divisions') $('divisions').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-      else if (h.classList.contains('present')) { var r = h.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 36, ['#c0392b', '#f5c24b', '#2f7fd6', '#1f6b4a', '#fff']); say('A little gift: thank you for everything you do.'); }
+      else if (h.dataset.snow) { world.classList.add('hop'); setTimeout(function () { world.classList.remove('hop'); }, 1500); say(h.dataset.say); var sb = h.getBoundingClientRect(); burst(sb.left, sb.top, 12, ['#fff', '#cfe3ff']); }
+      else if (h.classList.contains('present')) { h.classList.add('pop'); setTimeout(function () { h.classList.remove('pop'); }, 900); var r = h.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 36, ['#c0392b', '#f5c24b', '#2f7fd6', '#1f6b4a', '#fff']); say('A little gift: thank you for everything you do.'); }
       else say(h.dataset.say);
     }
   });
@@ -253,10 +315,10 @@
       ], { duration: rnd(1000, 1700), easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = function (ev) { ev.target.effect.target.remove(); };
     }
   }
-  var cv = $('snow'), ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0, mx = -999, my = -999, wind = 0;
+  var cv = $('snow'), ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0, mx = -999, my = -999, wind = 0, storm = false;
   function sizeSnow() {
     W = cv.width = innerWidth; H = cv.height = innerHeight;
-    var n = Math.min(140, Math.round(W / 9));
+    var n = Math.min(140, Math.round(W / 9)) * (storm ? 3 : 1);
     while (flakes.length < n) flakes.push({ x: rnd(0, W), y: rnd(0, H), r: rnd(1, 3.4), s: rnd(.4, 1.4), p: rnd(0, 6) });
     flakes.length = n;
   }
@@ -264,12 +326,12 @@
     sizeSnow(); window.addEventListener('resize', sizeSnow);
     (function snow() {
       ctx.clearRect(0, 0, W, H);
-      wind += ((mx > 0 ? (mx / W - .5) * 1.6 : 0) - wind) * .03;
+      wind += ((mx > 0 ? (mx / W - .5) * 1.6 : 0) + (storm ? Math.sin(performance.now() / 1400) * 1.2 : 0) - wind) * .03;
       ctx.fillStyle = 'rgba(255,255,255,.85)';
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i], dx = f.x - mx, dy = f.y - my, d2 = dx * dx + dy * dy;
         if (d2 < 8000) { var d = Math.sqrt(d2) || 1; f.x += dx / d * 2.2; f.y += dy / d * 2.2; }
-        f.y += f.s * (1 + f.r / 3); f.p += .02; f.x += wind * f.r + Math.sin(f.p) * .4;
+        f.y += f.s * (1 + f.r / 3) * (storm ? 1.9 : 1); f.p += .02; f.x += wind * f.r + Math.sin(f.p) * .4;
         if (f.y > H + 6) { f.y = -6; f.x = rnd(0, W); }
         if (f.x > W + 6) f.x = -6; else if (f.x < -6) f.x = W + 6;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
@@ -278,6 +340,8 @@
     })();
   }
 
+  $('storm').onclick = function () { storm = !storm; this.setAttribute('aria-pressed', storm); if (!reduce) sizeSnow(); say(storm ? 'Snow storm! Move your mouse to steer the wind.' : 'The snow calms down.'); };
+
   /* ================= CALENDAR ================= */
   var qd = parseInt(new URLSearchParams(location.search).get('day'), 10);
   function today() {
@@ -285,10 +349,10 @@
     var n = new Date();
     return n.getMonth() === 11 ? Math.min(24, n.getDate()) : 0;
   }
-  var opened = {}, preview = false, current = 0;
+  var opened = {}, current = 0;
   try { opened = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch (e) {} }
-  function unlocked() { return preview ? 24 : today(); }
+  function unlocked() { return 24; } // every door can be opened at any time
 
   var bento = $('bento'), tiles = [], tg = $('team-grid'), cards = [];
   TEAM.forEach(function (p, i) {
@@ -298,7 +362,7 @@
     t.className = 'tile th' + (i % 6) + (n === 13 ? ' big' : n === 24 ? ' wide' : '');
     t.style.setProperty('--img', 'url(img/doors/d' + n + '.jpg)');
     t.innerHTML = '<span class="tilt"><span class="room"><span class="who"><img src="img/team/' + p.p + '.jpg" alt="" loading="lazy"><strong>' + p.n + '</strong></span></span>' +
-      '<span class="front"><svg class="ic" aria-hidden="true"><use href="#i-' + icon + '"/></svg><span class="num">' + n + '</span><span class="lockmark">Opens Dec ' + n + '</span><span class="knob"></span></span></span>';
+      '<span class="front"><svg class="ic" aria-hidden="true"><use href="#i-' + icon + '"/></svg><span class="num">' + n + '</span><span class="knob"></span><span class="peek"><img src="img/team/' + p.p + '.jpg" alt="" loading="lazy"><span class="pn">' + p.n.split(' ')[0] + '</span></span></span></span>';
     bento.appendChild(t); tiles.push(t);
     var c = document.createElement('button');
     c.type = 'button'; c.className = 'pcard'; c.dataset.day = n;
@@ -317,11 +381,9 @@
       cards[i].setAttribute('aria-label', lock ? 'Door ' + n + ' locked until December ' + n : TEAM[i].n + ', ' + TEAM[i].r + '. Read message');
     });
     $('opened-count').textContent = count + ' of 24 doors opened';
-    $('avail-count').textContent = u + ' available';
+    $('avail-count').textContent = 'Every door is open, any day';
     $('bar-fill').style.width = Math.round(count / 24 * 100) + '%';
-    $('today-label').textContent = t > 0 ? 'Today is December ' + t + (t >= 24 ? '. All doors are open.' : '. Door ' + t + ' is ready.') : 'Doors open daily from December 1.';
-    $('preview').textContent = preview ? 'Back to today' : 'Preview all 24 days';
-    $('preview').setAttribute('aria-pressed', preview);
+    $('today-label').textContent = t > 0 ? 'Today is December ' + t + '. Door ' + t + ' is today\u2019s, but every door is open.' : 'Every door is open, any day.';
     $('dlg-prev').disabled = current <= 1; $('dlg-next').disabled = current >= u || !current;
   }
 
@@ -356,7 +418,13 @@
   }
   tiles.forEach(function (t) { t.addEventListener('click', function () { tryOpen(+t.dataset.day, t); }); });
   cards.forEach(function (c) { c.addEventListener('click', function () { tryOpen(+c.dataset.day, c); }); });
-  $('preview').onclick = function () { preview = !preview; render(); };
+  $('random').onclick = function () {
+    var left = [], n;
+    for (var i = 1; i <= 24; i++) if (!opened[i]) left.push(i);
+    n = left.length ? left[Math.floor(Math.random() * left.length)] : 1 + Math.floor(Math.random() * 24);
+    tiles[n - 1].scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(function () { tryOpen(n, tiles[n - 1]); }, reduce ? 0 : 500);
+  };
   $('dlg-x').onclick = function () { dlg.close(); };
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   $('dlg-prev').onclick = function () { if (current > 1) { opened[current - 1] = true; save(); showDialog(current - 1); } };

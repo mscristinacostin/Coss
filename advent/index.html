@@ -45,7 +45,7 @@
       <div class="container hero-copy">
         <p class="eyebrow">Utilities One · advent calendar for our people</p>
         <h1 id="h1">24 days of<br>thank you.</h1>
-        <p class="lead">One door a day, one colleague a day. From the field crews who splice and build to the leaders who steer, each of you gets a personal thank-you before Christmas.</p>
+        <p class="lead">One door a day, one colleague a day. From the field crews who splice and build to the leaders who steer, each of you gets a personal thank-you. Open any door, any time.</p>
         <div class="actions">
           <a href="#doors" class="btn">Open today's door</a>
           <span id="today-label" class="today-label"></span>
@@ -61,10 +61,11 @@
             <button type="button" id="rot-r" aria-label="Rotate right">▶</button>
             <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="storm" aria-pressed="false">Snow storm</button>
             <button type="button" id="reset" aria-label="Reset view">Reset</button>
           </div>
         </div>
-        <p class="stage-hint" id="hint">Drag to look around · tap the glowing things</p>
+        <p class="stage-hint" id="hint">Drag to look around · tap the snowman, presents and ornaments</p>
         <div id="tip" class="tip" role="status" hidden></div>
       </div>
     </section>
@@ -75,9 +76,9 @@
         <div class="head-row">
           <div>
             <h2>The advent wall</h2>
-            <p>Each door hides a teammate and a message written just for them. Open today's, or peek behind the next ones.</p>
+            <p>Every door hides a teammate and a message written just for them. All 24 are open, any day: start with today's or pick your favourite.</p>
           </div>
-          <button type="button" id="preview" class="btn btn-ghost" aria-pressed="false">Preview all 24 days</button>
+          <button type="button" id="random" class="btn btn-ghost">Surprise me</button>
         </div>
         <div class="bento" id="bento"></div>
         <div class="progress">
@@ -91,7 +92,7 @@
     <section id="team" class="adv-team">
       <div class="container">
         <h2>Meet the people behind the doors</h2>
-        <p class="sub">The Utilities One leadership and operations team from our About page. Each photo unlocks on its day.</p>
+        <p class="sub">The Utilities One leadership and operations team from our About page. Tap any photo to read that colleague's message.</p>
         <div class="team-grid" id="team-grid"></div>
       </div>
     </section>
