@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24 Days of Thank You · Utilities One</title>
+  <meta name="description" content="Utilities One advent calendar: a thank-you message for our people behind every door, from 1 to 24 December.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="advent.css">
+</head>
+<body class="advent">
+  <!-- Text in [square brackets] is placeholder copy: replace it with real company content. -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="../index.html">Utilities<span>One</span></a>
+      <nav aria-label="Main">
+        <a href="#doors">The doors</a>
+        <a href="../index.html" class="btn btn-small">Main site</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="snow" aria-hidden="true"></div>
+
+  <main>
+    <section class="adv-hero">
+      <div class="container adv-hero-grid">
+        <div>
+          <p class="eyebrow">Advent calendar · for our people</p>
+          <h1>24 days of<br>thank you.</h1>
+          <p class="lead">Behind every door, a small message for the people who keep the lights on, the water running and the heat steady. Every night in winter, and every day the rest of the year.</p>
+          <div class="actions">
+            <a href="#doors" class="btn">Open today's door</a>
+            <span id="today-label" class="today-label">Doors open daily from December 1.</span>
+          </div>
+        </div>
+        <div class="scene" aria-hidden="true">
+          <div class="glow"></div>
+          <div class="ring">
+            <i class="bulb" style="--a:0deg"></i><i class="bulb" style="--a:45deg"></i><i class="bulb" style="--a:90deg"></i><i class="bulb" style="--a:135deg"></i>
+            <i class="bulb" style="--a:180deg"></i><i class="bulb" style="--a:225deg"></i><i class="bulb" style="--a:270deg"></i><i class="bulb" style="--a:315deg"></i>
+          </div>
+          <div class="cube">
+            <i class="face" style="--t:rotateY(0deg)"></i><i class="face" style="--t:rotateY(90deg)"></i>
+            <i class="face" style="--t:rotateY(180deg)"></i><i class="face" style="--t:rotateY(270deg)"></i>
+            <i class="face" style="--t:rotateX(90deg)"></i><i class="face" style="--t:rotateX(-90deg)"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doors" class="adv-doors">
+      <div class="container">
+        <div class="doors-head">
+          <div>
+            <h2>Behind the doors</h2>
+            <p>One door a day. Move your cursor across the wall, then pick a door.</p>
+          </div>
+          <button type="button" id="preview" class="btn btn-ghost" aria-pressed="false">Preview all 24 days</button>
+        </div>
+
+        <div class="doors-layout">
+          <div class="wall-wrap" id="wall-wrap">
+            <div class="wall" id="wall">
+          <button type="button" class="door" data-day="1" aria-label="Door 1">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">1</span></span>
+            <span class="front"><span class="num">1</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="2" aria-label="Door 2">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">2</span></span>
+            <span class="front"><span class="num">2</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="3" aria-label="Door 3">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">3</span></span>
+            <span class="front"><span class="num">3</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="4" aria-label="Door 4">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">4</span></span>
+            <span class="front"><span class="num">4</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="5" aria-label="Door 5">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">5</span></span>
+            <span class="front"><span class="num">5</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="6" aria-label="Door 6">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">6</span></span>
+            <span class="front"><span class="num">6</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="7" aria-label="Door 7">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">7</span></span>
+            <span class="front"><span class="num">7</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="8" aria-label="Door 8">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">8</span></span>
+            <span class="front"><span class="num">8</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="9" aria-label="Door 9">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">9</span></span>
+            <span class="front"><span class="num">9</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="10" aria-label="Door 10">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">10</span></span>
+            <span class="front"><span class="num">10</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="11" aria-label="Door 11">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">11</span></span>
+            <span class="front"><span class="num">11</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="12" aria-label="Door 12">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">12</span></span>
+            <span class="front"><span class="num">12</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="13" aria-label="Door 13">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">13</span></span>
+            <span class="front"><span class="num">13</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="14" aria-label="Door 14">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">14</span></span>
+            <span class="front"><span class="num">14</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="15" aria-label="Door 15">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">15</span></span>
+            <span class="front"><span class="num">15</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="16" aria-label="Door 16">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">16</span></span>
+            <span class="front"><span class="num">16</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="17" aria-label="Door 17">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">17</span></span>
+            <span class="front"><span class="num">17</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="18" aria-label="Door 18">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">18</span></span>
+            <span class="front"><span class="num">18</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="19" aria-label="Door 19">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">19</span></span>
+            <span class="front"><span class="num">19</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="20" aria-label="Door 20">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">20</span></span>
+            <span class="front"><span class="num">20</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="21" aria-label="Door 21">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">21</span></span>
+            <span class="front"><span class="num">21</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="22" aria-label="Door 22">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">22</span></span>
+            <span class="front"><span class="num">22</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="23" aria-label="Door 23">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">23</span></span>
+            <span class="front"><span class="num">23</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+          <button type="button" class="door" data-day="24" aria-label="Door 24">
+            <span class="room"><span class="star" aria-hidden="true">★</span><span class="num">24</span></span>
+            <span class="front"><span class="num">24</span><span class="lock" aria-hidden="true">🔒︎</span><span class="knob"></span></span>
+          </button>
+            </div>
+            <div class="progress">
+              <div class="progress-text"><span id="opened-count">0 of 24 doors opened</span><span id="avail-count">0 available</span></div>
+              <div class="bar"><div id="bar-fill"></div></div>
+            </div>
+          </div>
+
+          <aside class="card" aria-live="polite" id="card">
+            <p class="card-day" id="card-day" hidden></p>
+            <p class="tag" id="card-tag" hidden></p>
+            <h3 id="card-title">Choose a door.</h3>
+            <p id="card-body">Click a door to read its message.</p>
+            <p class="sign" id="card-sign" hidden>With thanks, from all of us.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>A small gift for everyone who works through the winter. Thank you. [Company sign-off]</p></div>
+  </footer>
+
+  <script src="advent.js"></script>
+</body>
+</html>

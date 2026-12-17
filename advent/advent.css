@@ -1,0 +1,95 @@
+/* Advent calendar. Colors come from ../styles.css :root variables. */
+.advent {
+  --night: color-mix(in srgb, var(--brand-dark) 55%, #000);
+  --night-2: color-mix(in srgb, var(--brand-dark) 85%, #000);
+  --glow: color-mix(in srgb, var(--accent) 60%, #fff);
+  --light: #f4f7fb;
+  --light-soft: #c9d6e6;
+  background: var(--night); color: var(--light); position: relative; overflow-x: clip;
+}
+.advent main, .advent .site-footer { position: relative; z-index: 1; }
+.advent .site-footer { color: var(--light-soft); border-top: 1px solid rgba(255,255,255,.15); padding: 2rem 0; }
+.advent :focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+.advent .btn-ghost { border-color: var(--accent); }
+.advent .btn { cursor: pointer; font: inherit; font-weight: 700; }
+.advent .eyebrow { color: var(--accent); opacity: 1; font-weight: 700; }
+
+/* Snow */
+.snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.flake { position: absolute; top: -12px; border-radius: 50%; background: #fff; animation: fall linear infinite; }
+@keyframes fall { from { transform: translate3d(0,-20px,0); } to { transform: translate3d(40px,1600px,0); } }
+
+/* Hero */
+.adv-hero { padding: 4rem 0 2rem; background: radial-gradient(ellipse at 75% 0%, var(--brand) 0%, transparent 60%); }
+.adv-hero-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem; }
+.adv-hero-grid > div:first-child { flex: 1 1 380px; }
+.adv-hero h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 1; letter-spacing: -.02em; margin: .4em 0; max-width: none; }
+.today-label { align-self: center; color: var(--light-soft); }
+
+/* 3D gift scene (pure CSS) */
+.scene { flex: 0 0 auto; position: relative; width: 340px; height: 340px; max-width: 100%; perspective: 900px; animation: bob 6s ease-in-out infinite; }
+.glow { position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 40%, transparent), transparent 68%); }
+.cube, .ring { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cube { animation: spin 16s linear infinite; }
+.ring { animation: spinback 22s linear infinite; }
+.face { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border: 2px solid #7d1a22; transform: var(--t) translateZ(60px);
+  background: linear-gradient(90deg, transparent 41%, var(--accent) 41% 59%, transparent 59%), linear-gradient(0deg, transparent 41%, var(--accent) 41% 59%, transparent 59%), #c0392b; }
+.bulb { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; transform: rotateY(var(--a)) translateZ(160px);
+  background: radial-gradient(circle at 35% 30%, #fff7de, var(--accent) 55%, #b5651d); box-shadow: 0 0 18px 6px color-mix(in srgb, var(--accent) 65%, transparent); }
+@keyframes spin { from { transform: rotateX(-24deg) rotateY(0); } to { transform: rotateX(-24deg) rotateY(360deg); } }
+@keyframes spinback { from { transform: rotateX(14deg) rotateY(360deg); } to { transform: rotateX(14deg) rotateY(0); } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+/* Doors */
+.adv-doors { padding: 2rem 0 5rem; }
+.doors-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.doors-head h2 { margin: 0; font-size: 2.4rem; }
+.doors-head p { margin: .4rem 0 0; color: var(--light-soft); }
+.doors-layout { display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: flex-start; }
+.wall-wrap { flex: 1 1 520px; perspective: 1500px; padding: 1rem; }
+.wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; transform-style: preserve-3d; transition: transform .25s ease-out; transform: rotateX(calc(3deg + var(--ty, 0deg))) rotateY(var(--tx, 0deg)); }
+
+.door { position: relative; display: block; width: 100%; aspect-ratio: 3/4; padding: 0; border: 0; background: none; cursor: pointer; perspective: 700px; transform-style: preserve-3d; transition: transform .35s; color: inherit; font: inherit; }
+.door:hover { transform: translateZ(18px); }
+.door:hover .front { filter: brightness(1.15); }
+.room { position: absolute; inset: 0; border-radius: var(--radius); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #3b1d05; background: radial-gradient(circle at 50% 60%, #ffe9b0 0%, var(--accent) 45%, #b5651d 100%); box-shadow: inset 0 0 22px rgba(60,20,0,.55); }
+.room .num { font-size: 1.9rem; color: #3b1d05; }
+.star { font-size: 1.2rem; line-height: 1; }
+.front { position: absolute; inset: 0; border-radius: var(--radius); transform-origin: left center; transition: transform 1.1s cubic-bezier(.2,.8,.2,1), filter .2s; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border: 2px solid var(--accent); background: linear-gradient(160deg, var(--brand), var(--brand-dark)); box-shadow: 4px 6px 14px rgba(0,0,0,.45); }
+.front::after { content: ""; position: absolute; inset: 8px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 6px; }
+.num { font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1; color: var(--glow); }
+.knob { position: absolute; right: 11px; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+.lock { display: none; position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: .8rem; }
+.door.locked .front { border-color: #3d5a78; background: linear-gradient(160deg, #20364d, #162636); }
+.door.locked .front::after { border-color: rgba(143,163,179,.3); }
+.door.locked .num { color: #9db0c3; }
+.door.locked .knob { background: #5d7487; box-shadow: none; }
+.door.locked .lock { display: block; color: #9db0c3; }
+.door.open .front { transform: rotateY(-112deg); }
+.door.selected { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 70%, transparent)); }
+.door:not(.open) .room { visibility: hidden; }
+
+.progress { margin-top: 1.5rem; }
+.progress-text { display: flex; justify-content: space-between; font-size: .9rem; color: var(--light-soft); margin-bottom: .5rem; }
+.bar { height: 8px; border-radius: 99px; background: #1c3345; overflow: hidden; }
+#bar-fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--glow)); transition: width .6s; }
+
+/* Message card */
+.card { flex: 1 1 320px; max-width: 480px; margin-top: 1rem; padding: 2rem; border-radius: 16px; background: linear-gradient(170deg, var(--brand-dark), var(--night-2)); border: 1px solid color-mix(in srgb, var(--brand) 70%, #fff 0%); box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+.card h3 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 1rem; }
+.card p { color: #e6edf5; font-size: 1.1rem; }
+.card .card-day { font-size: 4rem; font-weight: 800; line-height: 1; color: var(--accent); margin: 0 0 .5rem; }
+.card .tag { display: inline-block; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--light-soft); border: 1px solid #5c7a96; border-radius: 99px; padding: .3rem .8rem; margin: 0 0 1rem; }
+.card .sign { font-style: italic; color: var(--light-soft); font-size: .95rem; margin-top: 1.5rem; }
+
+@media (max-width: 700px) {
+  .wall { grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+  .wall-wrap { padding: 0; }
+  .scene { margin-inline: auto; }
+}
+@media (max-width: 440px) { .wall { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  .flake, .cube, .ring, .scene { animation: none; }
+  .front, .door, .wall { transition: none; }
+  .wall { transform: none; }
+}
