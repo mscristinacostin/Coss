@@ -2,7 +2,7 @@
   'use strict';
   var D = window.ADVENT, TEAM = D.team;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var KEY = 'advent-opened';
+  var KEY = 'advent-opened-v2'; // v2: every visitor starts with all doors closed
   var $ = function (id) { return document.getElementById(id); };
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
@@ -362,14 +362,27 @@
     t.className = 'tile th' + (i % 6) + (n === 13 ? ' big' : n === 24 ? ' wide' : '');
     t.style.setProperty('--img', 'url(img/doors/d' + n + '.jpg)');
     t.innerHTML = '<span class="tilt"><span class="room"><span class="who"><img src="img/team/' + p.p + '.jpg" alt="" loading="lazy"><strong>' + p.n + '</strong></span></span>' +
-      '<span class="front"><svg class="ic" aria-hidden="true"><use href="#i-' + icon + '"/></svg><span class="num">' + n + '</span><span class="knob"></span><span class="peek"><img src="img/team/' + p.p + '.jpg" alt="" loading="lazy"><span class="pn">' + p.n.split(' ')[0] + '</span></span></span></span>';
+      '<span class="front"><span class="medal"><span class="num">' + n + '</span></span><span class="knob"></span></span></span>';
     bento.appendChild(t); tiles.push(t);
     var c = document.createElement('button');
     c.type = 'button'; c.className = 'pcard'; c.dataset.day = n;
-    c.innerHTML = '<img src="img/team/' + p.p + '.jpg" alt="' + p.n + '" loading="lazy" width="300" height="410"><span class="dec">Dec ' + n + '</span><span class="cap"><strong>' + p.n + '</strong><span>' + p.r + '</span></span>';
+    c.innerHTML = '<img alt="" width="300" height="410"><span class="dec">Dec ' + n + '</span><span class="cap"><strong></strong><span></span></span>';
     tg.appendChild(c); cards.push(c);
   });
 
+  // team cards stay a mystery until their door has been opened
+  function updateCard(i, op) {
+    var c = cards[i], im = c.querySelector('img'), st = c.querySelector('strong'), sp = c.querySelector('.cap span'), p = TEAM[i];
+    c.classList.toggle('mystery', !op);
+    if (op) {
+      if (!im.getAttribute('src')) im.src = 'img/team/' + p.p + '.jpg';
+      im.alt = p.n; st.textContent = p.n; sp.textContent = p.r;
+      c.setAttribute('aria-label', p.n + ', ' + p.r + '. Read message');
+    } else {
+      im.removeAttribute('src'); im.alt = ''; st.textContent = 'Door ' + (i + 1); sp.textContent = 'Open the door to reveal';
+      c.setAttribute('aria-label', 'Door ' + (i + 1) + ', a mystery. Open it');
+    }
+  }
   function render() {
     var u = unlocked(), t = today(), count = 0;
     tiles.forEach(function (tile, i) {
@@ -377,8 +390,7 @@
       if (op) count++;
       tile.classList.toggle('locked', lock); tile.classList.toggle('open', op); tile.classList.toggle('today', n === t && !op);
       tile.setAttribute('aria-label', lock ? 'Door ' + n + ', locked until December ' + n : op ? 'Door ' + n + ', ' + TEAM[i].n + '. Read message' : 'Door ' + n + ', open it');
-      cards[i].classList.toggle('locked', lock);
-      cards[i].setAttribute('aria-label', lock ? 'Door ' + n + ' locked until December ' + n : TEAM[i].n + ', ' + TEAM[i].r + '. Read message');
+      updateCard(i, op);
     });
     $('opened-count').textContent = count + ' of 24 doors opened';
     $('avail-count').textContent = 'Every door is open, any day';
@@ -418,6 +430,7 @@
   }
   tiles.forEach(function (t) { t.addEventListener('click', function () { tryOpen(+t.dataset.day, t); }); });
   cards.forEach(function (c) { c.addEventListener('click', function () { tryOpen(+c.dataset.day, c); }); });
+  $('close-all').onclick = function () { opened = {}; save(); current = 0; render(); say('All the doors are closed again.'); };
   $('random').onclick = function () {
     var left = [], n;
     for (var i = 1; i <= 24; i++) if (!opened[i]) left.push(i);
@@ -455,7 +468,7 @@
       io.disconnect();
     });
   }, { threshold: .35 }) : null;
-  if (io) io.observe(bento);
+
 
   /* count-up numbers + flip tiles */
   var nums = document.querySelectorAll('.stat');
