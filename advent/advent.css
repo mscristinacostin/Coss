@@ -114,8 +114,8 @@
 .orbit button:hover, .power:hover { background: rgba(245,166,35,.25); }
 .stage-hint { position: absolute; top: 10px; left: 0; right: 0; text-align: center; color: var(--soft); font-size: .9rem; margin: 0; pointer-events: none; transition: opacity .6s; }
 .tip { position: fixed; z-index: 80; pointer-events: none; padding: .4rem .8rem; border-radius: 8px; background: #fff; color: #1b2430; font-size: .9rem; font-weight: 600; box-shadow: 0 6px 20px #0006; transform: translate(12px, 12px); max-width: 280px; }
-.toast { position: fixed; z-index: 90; left: 50%; top: 80px; transform: translate(-50%, -220%); max-width: min(92vw, 520px); padding: .9rem 1.2rem; border-radius: 14px; background: #fff; color: #1b2430; font-weight: 600; box-shadow: 0 10px 30px #0008; transition: transform .45s cubic-bezier(.2, 1.2, .3, 1); }
-.toast.show { transform: translate(-50%, 0); }
+.toast { position: fixed; z-index: 90; left: 50%; top: 80px; transform: translate(-50%, -220%); opacity: 0; pointer-events: none; max-width: min(92vw, 520px); padding: .9rem 1.2rem; border-radius: 14px; background: #fff; color: #1b2430; font-weight: 600; box-shadow: 0 10px 30px #0008; transition: transform .45s cubic-bezier(.2, 1.2, .3, 1), opacity .3s; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
 
 /* ---------- ADVENT WALL (bento) ---------- */
 .adv-doors { padding: 3rem 0; }
@@ -144,17 +144,30 @@
 .front .ic { position: absolute; z-index: 2; top: 10px; left: 10px; width: 1.4rem; height: 1.4rem; color: rgba(255,255,255,.9); }
 .front .lockmark { position: absolute; z-index: 2; bottom: 8px; left: 0; right: 0; text-align: center; font-size: .75rem; font-weight: 700; display: none; }
 .front .knob { position: absolute; z-index: 2; right: 10px; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-/* creative door themes */
-.th0 .front { background: linear-gradient(90deg, transparent 43%, #f5c24b 43% 57%, transparent 57%), linear-gradient(0deg, transparent 43%, #f5c24b 43% 57%, transparent 57%), #c0392b; }
-.th0 .front::before { content: ""; position: absolute; top: 30%; left: 50%; width: 46px; height: 24px; margin-left: -23px; border-radius: 50% 50% 8px 8px; background: #f5c24b; z-index: 1; box-shadow: 0 -6px 0 -2px #e0a52c; }
-.th1 .front { background: linear-gradient(160deg, #1f6b4a, #0e3a2a); }
-.th1 .front::before { content: ""; position: absolute; left: 50%; bottom: 8%; width: 70%; height: 78%; margin-left: -35%; background: linear-gradient(#2f9164, #165a3c); clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: .55; }
-.th2 .front { background: linear-gradient(160deg, #123b6b, #081c36); }
-.th2 .front::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 22px; background: radial-gradient(circle 5px at 12px 11px, #ff5a4a 90%, transparent) 0 0 / 32px 22px, radial-gradient(circle 5px at 28px 15px, #ffd45a 90%, transparent) 0 0 / 32px 22px; filter: drop-shadow(0 0 4px #ffd45a); }
-.th3 .front { background: radial-gradient(circle at 20% 20%, #fff 0 2px, transparent 3px) 0 0 / 34px 34px, linear-gradient(160deg, #4f86c6, #1c3f6e); }
-.th4 .front { background: linear-gradient(90deg, transparent 47%, #6b4a2c 47% 53%, transparent 53%), linear-gradient(0deg, transparent 70%, #f5a623 70% 73%, transparent 73%), linear-gradient(0deg, transparent 58%, #f5a623 58% 60%, transparent 60%), linear-gradient(160deg, var(--brand), var(--brand-dark)); }
-.th5 .front { background: repeating-linear-gradient(45deg, #c0392b 0 14px, #f4f7fb 14px 28px); }
-.th5 .front .num { background: #c0392b; padding: .1em .35em; border-radius: 10px; }
+/* stylish door themes: lacquered panel, double gold frame, medallion number */
+.th0 { --c1: #8a1426; --c2: #3b0711; --ink: #ffe9b0; --line: #e8c36a; --pat: linear-gradient(90deg, transparent 46%, rgba(232,195,106,.9) 46% 54%, transparent 54%), linear-gradient(0deg, transparent 46%, rgba(232,195,106,.9) 46% 54%, transparent 54%); }
+.th1 { --c1: #23805a; --c2: #0a3025; --ink: #ffe9b0; --line: #e8c36a; --pat: radial-gradient(circle at 18% 90%, #e24b3a 0 5px, transparent 6px), radial-gradient(circle at 27% 94%, #e24b3a 0 5px, transparent 6px), radial-gradient(circle at 82% 10%, #e24b3a 0 5px, transparent 6px), radial-gradient(circle at 73% 6%, #e24b3a 0 5px, transparent 6px); }
+.th2 { --c1: #22388a; --c2: #070d2c; --ink: #fff3c4; --line: #e8c36a; --pat: radial-gradient(circle at 20% 25%, #fff 0 1.5px, transparent 2px) 0 0 / 38px 38px, radial-gradient(circle at 70% 70%, #fff 0 1px, transparent 1.5px) 0 0 / 27px 27px; }
+.th3 { --c1: #f2f8ff; --c2: #aac9ea; --ink: #0b2a52; --line: #6f9fd2; --pat: radial-gradient(circle at 25% 25%, #fff 0 3px, transparent 4px) 0 0 / 30px 30px, radial-gradient(circle at 75% 75%, rgba(255,255,255,.9) 0 2px, transparent 3px) 0 0 / 22px 22px; }
+.th4 { --c1: var(--brand); --c2: var(--brand-dark); --ink: #fff; --line: var(--accent); --pat: repeating-linear-gradient(135deg, rgba(255,255,255,.09) 0 2px, transparent 2px 14px); }
+.th5 { --c1: #f6dd92; --c2: #c4922f; --ink: #5c0f1c; --line: #8a1426; --pat: repeating-linear-gradient(115deg, rgba(255,255,255,.32) 0 7px, transparent 7px 24px); }
+.front { background: linear-gradient(135deg, rgba(255,255,255,.2), transparent 42%), var(--pat, none), linear-gradient(160deg, var(--c1), var(--c2)); border-color: var(--line); }
+.front::before { content: ""; position: absolute; inset: 7px; border-radius: 7px; border: 1.5px solid var(--line); box-shadow: inset 0 0 0 4px rgba(0,0,0,.12), 0 0 0 1px rgba(255,255,255,.12); opacity: .9; pointer-events: none; z-index: 1; }
+.medal { position: relative; z-index: 2; width: 54%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; border: 3px solid var(--line); background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.4), rgba(0,0,0,.4)); box-shadow: 0 5px 12px rgba(0,0,0,.45), inset 0 0 14px rgba(0,0,0,.35); }
+.th3 .medal { background: radial-gradient(circle at 35% 28%, #fff, #cfe2f6); }
+.th5 .medal { background: radial-gradient(circle at 35% 28%, #fff4c9, #e3b95a); }
+.tile.big .medal { width: 40%; }
+.tile.wide .medal { width: auto; height: 86%; aspect-ratio: 1; }
+.tile.wide .front { --c1: #3a0b17; --c2: #0d0307; --ink: #ffe9b0; --line: #f5c24b; --pat: repeating-linear-gradient(115deg, rgba(245,194,75,.16) 0 6px, transparent 6px 22px); }
+.front .num, .tile.big .front .num, .tile.wide .front .num { transform: none; color: var(--ink); text-shadow: 0 2px 4px rgba(0,0,0,.35); font-size: clamp(1.5rem, 3.4vw, 2.4rem); }
+.tile.big .front .num { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+.tile.wide .front .num { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+.front .knob { z-index: 3; background: var(--line); box-shadow: 0 0 8px var(--line), inset -1px -1px 2px rgba(0,0,0,.4); }
+.tile:hover:not(.open) .medal { transform: scale(1.06); transition: transform .3s; }
+.head-btns { display: flex; flex-wrap: wrap; gap: .75rem; }
+.pcard.mystery { cursor: pointer; background: radial-gradient(circle at 50% 35%, #2a4a7a, #0b1a33); }
+.pcard.mystery img { display: none; }
+.pcard.mystery::before { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 28%; font-size: 4.5rem; font-weight: 800; color: rgba(255,255,255,.35); }
 .tile.locked .front::before { opacity: .35; }
 .tile.locked .front { filter: grayscale(.85) brightness(.6); }
 .tile.locked .lockmark { display: block; }
@@ -288,3 +301,4 @@ dialog::backdrop { background: rgba(3,8,20,.75); backdrop-filter: blur(4px); }
 .tile.open .who img { animation: popIn .7s .45s both cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes popIn { from { transform: scale(.2) rotate(-25deg); opacity: 0; } }
 @media (max-width: 700px) { .peek img { width: 46%; } .pn { font-size: .62rem; } }
+.tile.wide .medal { background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.35), rgba(0,0,0,.5)); border-color: #f5c24b; }
